@@ -263,8 +263,6 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
-
     var themes = Provider.of<Themes>(context, listen: false);
     final session = BoardSessionPersistentManager.instance().current();
     AutoUpdateCheckVersion versionCheck = AutoUpdateManager.getVersionCheck();
@@ -292,8 +290,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SizedBox(width: 50),
-                  SizedBox(
-                    width: windowSize.width - 50 * 2,
+                  Flexible(
                     child: Text(
                       session != null ? session.provider.name : "",
                       textAlign: TextAlign.center,

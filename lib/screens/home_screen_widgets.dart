@@ -145,7 +145,6 @@ class _HomeScreenConnectWidgetState extends State<HomeScreenConnectWidget> {
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     final tcontext = Translations.of(context);
     bool connected = _state == FlutterVpnServiceState.connected;
     final session = BoardSessionPersistentManager.instance().current();
@@ -296,8 +295,7 @@ class _HomeScreenConnectWidgetState extends State<HomeScreenConnectWidget> {
                         color: ThemeDefine.kColorGreenBright,
                       ),
                       const SizedBox(width: 5),
-                      SizedBox(
-                        width: windowSize.width - 20 * 2 - 20 * 2 - 20 * 2 - 60,
+                      Flexible(
                         child: Text(
                           translateProxyName(profile?.currentProxy ?? ""),
                           maxLines: 2,

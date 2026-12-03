@@ -85,7 +85,7 @@ class _LanguageSettingsScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     var setting = SettingManager.getConfig();
     return PopScope(
       canPop: widget.canPop,
@@ -118,8 +118,7 @@ class _LanguageSettingsScreenState
                                 ),
                               )
                             : const SizedBox(width: 50, height: 30),
-                        SizedBox(
-                          width: windowSize.width - 50 - 65,
+                        Flexible(
                           child: Text(
                             tcontext.meta.language,
                             textAlign: TextAlign.center,
