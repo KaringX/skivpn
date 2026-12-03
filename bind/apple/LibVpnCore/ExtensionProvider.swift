@@ -98,6 +98,7 @@ open class ExtensionProvider: NEPacketTunnelProvider {
     private static let systemExtension = true
     private static let controlKind = "com.nebula.skivpn.skivpnWidget.ControlCenterToggle"
     public var config: VpnServiceConfig?
+    private let nwMonitor = ExtensionNWMonitor()
 
     override open func startTunnel(
         options: [String: NSObject]?
@@ -110,26 +111,27 @@ open class ExtensionProvider: NEPacketTunnelProvider {
             try await start()
         }
         catch let VpnError.Error(err) {
+            Task.detached {
+                try? await Task.sleep(nanoseconds: NSEC_PER_MSEC * 100)
+                exit(EXIT_FAILURE)
+            }
             throw NSError(domain: "VpnError:\(err),", code: 0)
         }
         catch let err {
+            Task.detached {
+                try? await Task.sleep(nanoseconds: NSEC_PER_MSEC * 100)
+                exit(EXIT_FAILURE)
+            }
             throw err
         }
-#if os(iOS)
-        if #available(iOS 18.0, *) {
-            ControlCenter.shared.reloadControls(ofKind: ExtensionProvider.controlKind)
-        }
-#endif
+        handleVPNStatusChanged()
+
     }
 
     override open func stopTunnel(
         with reason: NEProviderStopReason, completionHandler: @escaping () -> Void
     ) {
-#if os(iOS)
-        if #available(iOS 18.0, *) {
-            ControlCenter.shared.reloadControls(ofKind: ExtensionProvider.controlKind)
-        }
-#endif
+        handleVPNStatusChanged()
         completionHandler() // completionHandler faster than syn
         exit(EXIT_FAILURE)
     }
@@ -244,9 +246,11 @@ extension ExtensionProvider {
         if error != nil {
             throw VpnError.Error("LibclashStart failed: \(error!.localizedDescription)")
         }
+        try nwMonitor.startDefaultInterfaceMonitor()
     }
 
     fileprivate func stopService() async throws {
+        try nwMonitor.closeDefaultInterfaceMonitor()
         var error: NSError?
         LibclashStop(&error)
     }
@@ -272,6 +276,19 @@ extension ExtensionProvider {
     }
 
     func postServiceClose() {
-       
+    }
+    func handleVPNStatusChanged() {
+#if os(iOS)
+        if #available(iOS 18.0, *) {
+            ControlCenter.shared.reloadControls(ofKind: ExtensionProvider.controlKind)
+            CFNotificationCenterPostNotification(
+                CFNotificationCenterGetDarwinNotifyCenter(),
+                CFNotificationName("com.nebula.clashmi.vpn.statusChanged" as CFString),
+                nil,
+                nil,
+                true
+            )
+        }
+#endif
     }
 }
