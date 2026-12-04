@@ -24,7 +24,7 @@ abstract final class AppUtils {
   }
 
   static String getBuildinVersion() {
-    return "1.0.2.301";
+    return "1.0.2.302";
   }
 
   static DateTime getBuildinVersionDate() {
