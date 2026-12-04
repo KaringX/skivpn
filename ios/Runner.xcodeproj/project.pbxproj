@@ -18,6 +18,7 @@
 		CE20CEA72F1DBB2E00FF3ECC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE20CEA62F1DBB2E00FF3ECC /* WidgetKit.framework */; };
 		CE20CEA92F1DBB2E00FF3ECC /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE20CEA82F1DBB2E00FF3ECC /* SwiftUI.framework */; };
 		CE20CEBA2F1DBB3100FF3ECC /* skiWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CE20CEA52F1DBB2E00FF3ECC /* skiWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CE52E72030C26E2100A117A6 /* ExtensionNWMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE52E71F30C26E2100A117A6 /* ExtensionNWMonitor.swift */; };
 		CE85581F2AF49C5E0024DA42 /* Libclash.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE65C5332AF1F21D005C5724 /* Libclash.xcframework */; };
 		CE8558212AF49F430024DA42 /* LibVpnCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CEE0DC2E2AF49B5F00C4E874 /* LibVpnCore.framework */; };
 		CE8558262AF4A0450024DA42 /* libresolv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = CE65C53B2AF1FF75005C5724 /* libresolv.tbd */; };
@@ -132,6 +133,7 @@
 		CE20CEA82F1DBB2E00FF3ECC /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		CE20CEC22F1DC45E00FF3ECC /* skiWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = skiWidgetExtension.entitlements; sourceTree = "<group>"; };
 		CE4B133229ED20B8006E81E6 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		CE52E71F30C26E2100A117A6 /* ExtensionNWMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionNWMonitor.swift; sourceTree = "<group>"; };
 		CE65C5332AF1F21D005C5724 /* Libclash.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Libclash.xcframework; path = ../bind/apple/Libclash.xcframework; sourceTree = "<group>"; };
 		CE65C53B2AF1FF75005C5724 /* libresolv.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libresolv.tbd; path = usr/lib/libresolv.tbd; sourceTree = SDKROOT; };
 		CE8558272AF4A2410024DA42 /* Libclash.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Libclash.xcframework; path = ../bind/apple/Libclash.xcframework; sourceTree = "<group>"; };
@@ -307,6 +309,7 @@
 		CEE0DC2F2AF49B5F00C4E874 /* LibVpnCore */ = {
 			isa = PBXGroup;
 			children = (
+				CE52E71F30C26E2100A117A6 /* ExtensionNWMonitor.swift */,
 				CEEC1A1B2B1430B20076CA70 /* Extension+RunBlocking.swift */,
 				CEEC1A1C2B1430B20076CA70 /* ExtensionPlatformInterface.swift */,
 				CEEC1A1D2B1430B20076CA70 /* ExtensionProvider.swift */,
@@ -606,6 +609,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CEEC1A202B1430B20076CA70 /* ExtensionPlatformInterface.swift in Sources */,
+				CE52E72030C26E2100A117A6 /* ExtensionNWMonitor.swift in Sources */,
 				CEEC1A1F2B1430B20076CA70 /* Extension+RunBlocking.swift in Sources */,
 				CEEC1A212B1430B20076CA70 /* ExtensionProvider.swift in Sources */,
 				CEEC1A222B1430B20076CA70 /* LibVpnCore.swift in Sources */,
