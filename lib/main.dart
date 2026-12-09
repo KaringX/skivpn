@@ -28,7 +28,7 @@ import 'package:skivpn/screens/launch_failed_screen.dart';
 void main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
   await LocaleSettings.useDeviceLocale();
-  await VPNService.initABI();
+  await VPNService.preInit();
   await RemoteConfigManager.init();
   await SettingManager.init();
   await BoardSessionPersistentManager.init();
