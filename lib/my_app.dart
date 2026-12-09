@@ -16,6 +16,7 @@ import 'package:skivpn/app/utils/app_lifecycle_state_notify.dart';
 import 'package:skivpn/app/utils/log.dart';
 import 'package:skivpn/app/utils/move_to_background_utils.dart';
 import 'package:skivpn/app/utils/platform_utils.dart';
+import 'package:skivpn/app/utils/window_message_utils.dart';
 import 'package:skivpn/i18n/strings.g.dart';
 import 'package:skivpn/screens/home_screen.dart';
 import 'package:skivpn/screens/launch_failed_screen.dart';
@@ -222,7 +223,7 @@ class MyAppState extends State<MyApp>
   }
 
   @override
-  void onWindowMinimize() {
+  void onWindowMinimize() async {
     _windowVisibleForMac = false;
     Log.d("onWindowMinimize");
     AppLifecycleStateNofity.statePaused("minimize");
@@ -244,17 +245,6 @@ class MyAppState extends State<MyApp>
         AppLifecycleStateNofity.stateResumed("restore");
       }
     }
-  }
-
-  @override
-  void onWindowDeviceShutdown() {
-    Log.d("main.dart onWindowDeviceShutdown");
-    _quit();
-  }
-
-  @override
-  void onWindowUserSessionDisconnect() {
-    Log.d("main.dart onWindowUserSessionDisconnect");
   }
 
   void firstShowWindow(bool forceShow) {
@@ -294,10 +284,28 @@ class MyAppState extends State<MyApp>
     } else {
       firstShowWindow(true);
     }
+    if (Platform.isWindows) {
+      WindowMessageUtils.setMessageEventCallback(
+        WindowMessageUtils.WTS_CONSOLE_DISCONNECT,
+        (message, wparam, lparam) async {
+          await _quit();
+        },
+      );
+      WindowMessageUtils.setMessageEventCallback(
+        WindowMessageUtils.WM_WTSSESSION_CHANGE,
+        (message, wparam, lparam) async {
+          if (WindowMessageUtils.WTS_CONSOLE_DISCONNECT == wparam) {
+            await _quit();
+          }
+        },
+      );
+    }
   }
 
   Future<void> _uninit() async {
     if (PlatformUtils.isPC()) {
+      WindowMessageUtils.cancelAllMessageEventCallback();
+
       await windowManager.hide();
     }
     if (widget.startFailedReason == null) {
