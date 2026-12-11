@@ -430,7 +430,7 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,
@@ -517,9 +517,11 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
                                                 webViewEnvironment:
                                                     InAppWebViewScreen
                                                         ._webViewEnvironment,
-                                                initialUrlRequest:
-                                                    initialUrlRequest,
-
+                                                initialUrlRequest: URLRequest(
+                                                  url: WebUri(widget.url),
+                                                  headers: widget.headers,
+                                                ),
+                                                // initialUrlRequest:
                                                 // URLRequest(url: WebUri(Uri.base.toString().replaceFirst("/#/", "/") + 'page.html')),
                                                 // initialFile: "assets/index.html",
                                                 initialUserScripts:

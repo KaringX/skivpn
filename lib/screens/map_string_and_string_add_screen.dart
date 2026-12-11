@@ -68,7 +68,7 @@ class _MapStringAndStringAddScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,
@@ -137,7 +137,7 @@ class _MapStringAndStringAddScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Flexible(
+                  Expanded(
                     child: Text(
                       current.item1,
                       overflow: TextOverflow.ellipsis,
