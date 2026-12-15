@@ -294,7 +294,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SizedBox(width: 50),
-                  Flexible(
+                  Expanded(
                     child: Text(
                       session != null ? session.provider.name : "",
                       textAlign: TextAlign.center,
