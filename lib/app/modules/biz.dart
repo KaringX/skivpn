@@ -4,8 +4,6 @@ import 'package:skivpn/app/local_services/vpn_service.dart';
 import 'package:skivpn/app/modules/auto_update_manager.dart';
 import 'package:skivpn/app/modules/clash_setting_manager.dart';
 import 'package:skivpn/app/modules/profile_manager.dart';
-
-import 'package:skivpn/app/utils/app_lifecycle_state_notify.dart';
 import 'package:skivpn/app/utils/log.dart';
 
 class Biz {
