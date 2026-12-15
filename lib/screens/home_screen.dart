@@ -9,7 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:libclash_vpn_service/state.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
-import 'package:nativeapi/nativeapi.dart';
+import 'package:nativeapi/nativeapi.dart'
+    hide Color, EdgeInsets, Point, Rectangle, Size;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:skivpn/app/local_services/vpn_service.dart';

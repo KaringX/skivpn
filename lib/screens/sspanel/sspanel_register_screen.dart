@@ -30,10 +30,10 @@ class _RegisterScreenState extends State<SSPanelRegisterScreen> {
   final _inviteCodeController = TextEditingController();
 
   bool _agreeToUserAgreement = false;
-  bool _loading = false;
-  bool _isEmailVerify = false;
-  bool _isRecaptcha = false;
-  String _recaptcha = "";
+  final bool _loading = false;
+  final bool _isEmailVerify = false;
+  final bool _isRecaptcha = false;
+  final String _recaptcha = "";
   bool _isSending = false;
   int _countdown = 0;
   Timer? _timer;
