@@ -4,11 +4,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:after_layout/after_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:libclash_vpn_service/state.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
+import 'package:nativeapi/nativeapi.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:skivpn/app/local_services/vpn_service.dart';
@@ -41,7 +42,6 @@ import 'package:skivpn/screens/widgets/framework.dart';
 import 'package:skivpn/screens/widgets/sheet.dart';
 import 'package:skivpn/screens/xboard/xboard_login.dart';
 import 'package:skivpn/screens/xboard/xboard_widgets.dart';
-import 'package:window_manager/window_manager.dart';
 
 class HomeScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {
@@ -115,7 +115,10 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         await hotKeyManager.register(
           hotKey,
           keyDownHandler: (hotKey) {
-            windowManager.hide();
+            final window = WindowManager.instance.getCurrent();
+            if (window != null) {
+              window.hide();
+            }
           },
         );
       }

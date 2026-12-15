@@ -11,7 +11,7 @@ import 'package:skivpn/app/utils/url_launcher_utils.dart';
 import 'package:skivpn/i18n/strings.g.dart';
 import 'package:skivpn/screens/theme_config.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:tuple/tuple.dart';
 import 'package:url_launcher/url_launcher.dart';

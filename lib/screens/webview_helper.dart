@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skivpn/app/modules/setting_manager.dart';
 import 'package:skivpn/app/runtime/return_result.dart';
 import 'package:skivpn/app/utils/platform_utils.dart';

@@ -13,7 +13,7 @@ import 'package:skivpn/screens/dialog_utils.dart';
 import 'package:skivpn/screens/theme_config.dart';
 import 'package:skivpn/screens/theme_define.dart';
 import 'package:skivpn/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -176,13 +176,7 @@ class _VersionUpdateScreenState
       if (!mounted) {
         return;
       }
-      DialogUtils.showAlertDialog(
-        context,
-        err.toString(),
-        showCopy: true,
-        showFAQ: true,
-        withVersion: true,
-      );
+      DialogUtils.showExceptionDialog(context, err, stacktrace);
       setState(() {});
     }
     _installing = false;

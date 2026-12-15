@@ -2,7 +2,7 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skivpn/app/local_services/vpn_service.dart';
 import 'package:skivpn/app/modules/clash_setting_manager.dart';
 import 'package:skivpn/app/modules/setting_manager.dart';

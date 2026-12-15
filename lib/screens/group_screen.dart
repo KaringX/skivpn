@@ -8,7 +8,7 @@ import 'package:skivpn/screens/group_item_creator.dart';
 import 'package:skivpn/screens/group_item_options.dart';
 import 'package:skivpn/screens/theme_config.dart';
 import 'package:skivpn/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GroupScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings(String viewTag) {
@@ -43,8 +43,6 @@ class GroupScreen extends LasyRenderingStatefulWidget {
 
 class GroupScreenState extends LasyRenderingState<GroupScreen>
     with AfterLayoutMixin {
-  static int _adsCount = 0;
-  bool _hasAds = false;
   @override
   void initState() {
     super.initState();
@@ -52,11 +50,6 @@ class GroupScreenState extends LasyRenderingState<GroupScreen>
 
   @override
   void dispose() {
-    if (_hasAds) {
-      --GroupScreenState._adsCount;
-      _hasAds = false;
-    }
-
     super.dispose();
   }
 
@@ -184,13 +177,7 @@ class GroupScreenState extends LasyRenderingState<GroupScreen>
       if (!mounted) {
         return [];
       }
-      DialogUtils.showAlertDialog(
-        context,
-        "${err.toString()}\n${stacktrace.toString()}",
-        showCopy: true,
-        showFAQ: true,
-        withVersion: true,
-      );
+      DialogUtils.showExceptionDialog(context, err, stacktrace);
       return [];
     }
   }

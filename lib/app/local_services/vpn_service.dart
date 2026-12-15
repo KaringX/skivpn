@@ -3,11 +3,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:launch_at_startup/launch_at_startup.dart';
 import 'package:libclash_vpn_service/proxy_manager.dart';
 import 'package:libclash_vpn_service/state.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
 import 'package:libclash_vpn_service/vpn_service_platform_interface.dart';
+import 'package:nativeapi/nativeapi.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as path;
 import 'package:skivpn/app/modules/board_session_persistent_manager.dart';
@@ -39,6 +39,7 @@ class VPNService {
   static bool _runAsAdmin = false;
   static final bool _systemExtension = true;
   static List<String> _abis = [];
+  static LaunchAtLogin? _launchAtLogin;
   static final List<
     void Function(FlutterVpnServiceState state, Map<String, String> params)
   >
@@ -60,6 +61,18 @@ class VPNService {
 
   static Future<void> init() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    if (PlatformUtils.isPC()) {
+      _launchAtLogin?.dispose();
+      _launchAtLogin = LaunchAtLogin.createWithIdAndDisplayName(
+        packageInfo.appName,
+        packageInfo.appName,
+      );
+      _launchAtLogin?.setProgram(
+        Platform
+            .resolvedExecutable, //if file path contains '/', it will not start correctly on Windows at startup
+        [AppArgs.launchStartup],
+      );
+    }
     if (Platform.isWindows) {
       if (_runAsAdmin) {
         FlutterVpnService.firewallAddApp(
@@ -72,11 +85,6 @@ class VPNService {
         );
       }
     }
-    launchAtStartup.setup(
-      appName: packageInfo.appName,
-      appPath: Platform.resolvedExecutable,
-      args: [AppArgs.launchStartup],
-    );
 
     FlutterVpnService.onStateChanged((
       FlutterVpnServiceState state,
@@ -540,11 +548,16 @@ class VPNService {
               processArgs: AppArgs.launchStartup,
               runElevated: admin,
             );
-            return null;
+          } else {
+            _launchAtLogin?.enable();
           }
         } else {
-          await FlutterVpnService.autoStartDelete(getLaunchAtStartupTaskName());
-          await launchAtStartup.disable();
+          if (Platform.isWindows) {
+            await FlutterVpnService.autoStartDelete(
+              getLaunchAtStartupTaskName(),
+            );
+          }
+          _launchAtLogin?.disable();
         }
       } catch (err, stacktrace) {
         return ReturnResultError(err.toString());
@@ -563,7 +576,7 @@ class VPNService {
             return true;
           }
         }
-        return await launchAtStartup.isEnabled();
+        return _launchAtLogin?.isEnabled == true;
       } catch (err, stacktrace) {
         return false;
       }

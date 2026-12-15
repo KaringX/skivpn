@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:board_service/xboard/xboard_client.dart';
 import 'package:board_service/xboard/xboard_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skivpn/app/modules/board_provider_manager.dart';
 import 'package:skivpn/app/utils/url_launcher_utils.dart';
 import 'package:skivpn/i18n/strings.g.dart';

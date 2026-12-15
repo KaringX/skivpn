@@ -3,10 +3,11 @@
 import 'dart:io';
 
 import 'package:skivpn/app/utils/app_utils.dart';
+import 'package:skivpn/app/utils/log.dart';
 import 'package:skivpn/i18n/strings.g.dart';
 import 'package:skivpn/screens/theme_config.dart';
 import 'package:skivpn/screens/widgets/dropdown.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
 import 'package:tuple/tuple.dart';
@@ -19,6 +20,23 @@ class DialogUtilsResult<T> {
 
 class DialogUtils {
   static Future<void> Function(BuildContext context, String text)? faqCallback;
+  static Future<void> showExceptionDialog(
+    BuildContext context,
+    Object exception,
+    StackTrace stackTrace, {
+    String text = "",
+  }) async {
+    String stack = stackTrace.toString().split("\n").take(5).join("\n");
+    String alertText = "exception:$text\n${exception.toString()}\n\n$stack}";
+    Log.w(alertText);
+    return await showAlertDialog(
+      context,
+      alertText,
+      showCopy: true,
+      showFAQ: true,
+      withVersion: true,
+    );
+  }
 
   static Future<void> showAlertDialog(
     BuildContext context,
@@ -26,6 +44,7 @@ class DialogUtils {
     bool showCopy = false,
     bool showFAQ = false,
     bool withVersion = false,
+    String? title,
   }) async {
     if (!context.mounted) {
       return;
@@ -71,7 +90,7 @@ class DialogUtils {
       builder: (context) {
         return SimpleDialog(
           title: Text(
-            tcontext.meta.tips,
+            title ?? tcontext.meta.tips,
             style: const TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
           ),
           children: [

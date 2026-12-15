@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:skivpn/screens/theme_data_dark.dart';
 import 'package:skivpn/screens/theme_data_light.dart';

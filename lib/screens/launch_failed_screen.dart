@@ -6,7 +6,7 @@ import 'package:skivpn/i18n/strings.g.dart';
 import 'package:skivpn/screens/theme_config.dart';
 import 'package:skivpn/screens/webview_helper.dart';
 import 'package:skivpn/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum StartFailedReason {
   exception(name: "exception"),

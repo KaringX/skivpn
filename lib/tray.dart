@@ -5,7 +5,7 @@ import 'package:skivpn/app/utils/log.dart';
 import 'package:skivpn/app/utils/platform_utils.dart';
 import 'package:skivpn/app/utils/vpn_action_handler.dart';
 import 'package:skivpn/i18n/strings.g.dart';
-import 'package:tray_manager/tray_manager.dart';
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 
 class TrayMenuConnected {
   Future<void> Function()? onDisconnect;
@@ -153,6 +153,9 @@ class Tray {
   final TrayMenuConnected _trayConnected = TrayMenuConnected();
   final TrayMenuDisconnected _trayDisconnected = TrayMenuDisconnected();
   bool _isConnected = false;
+  bool _openExitOnly = false;
+  Future<void> Function()? _onOpen;
+  Future<void> Function()? _onExit;
 
   void init({
     bool openExitOnly = false,
@@ -162,6 +165,9 @@ class Tray {
     if (!PlatformUtils.isPC()) {
       return;
     }
+    _openExitOnly = openExitOnly;
+    _onOpen = onOpen;
+    _onExit = onExit;
 
     try {
       _trayIcon = TrayIcon.create();
@@ -187,28 +193,44 @@ class Tray {
     } catch (e) {
       Log.e("Tray Icon initialization exception: $e");
     }
-
-    _trayConnected.init(
-      openExitOnly: openExitOnly,
-      onOpen: onOpen,
-      onExit: onExit,
-      onDisconnect: () async {
-        VpnActionHandler.vpnDisconnect?.call("menu", false);
-      },
-    );
-    _trayDisconnected.init(
-      openExitOnly: openExitOnly,
-      onOpen: onOpen,
-      onExit: onExit,
-      onConnect: () async {
-        VpnActionHandler.vpnConnect?.call("menu", false);
-      },
-    );
+    LocaleSettings.getLocaleStream().listen((event) {
+      _reloadMenu();
+    });
+    _initMenus();
     if (Platform.isLinux) {
       _updateContextMenu();
       _trayIcon!.setContextMenuTrigger(ContextMenuTrigger.clicked);
       _trayIcon!.setContextMenuTrigger(ContextMenuTrigger.rightClicked);
     }
+  }
+
+  void _initMenus() {
+    _trayConnected.init(
+      openExitOnly: _openExitOnly,
+      onOpen: _onOpen,
+      onExit: _onExit,
+      onDisconnect: () async {
+        VpnActionHandler.vpnDisconnect?.call("menu", false);
+      },
+    );
+    _trayDisconnected.init(
+      openExitOnly: _openExitOnly,
+      onOpen: _onOpen,
+      onExit: _onExit,
+      onConnect: () async {
+        VpnActionHandler.vpnConnect?.call("menu", false);
+      },
+    );
+  }
+
+  void _reloadMenu() {
+    if (_trayIcon == null) {
+      return;
+    }
+    _trayConnected.uninit();
+    _trayDisconnected.uninit();
+    _initMenus();
+    _updateContextMenu();
   }
 
   void dispose() {

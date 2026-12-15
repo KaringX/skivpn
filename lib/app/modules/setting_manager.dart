@@ -88,11 +88,44 @@ class SettingConfigItemUI {
   }
 }
 
+class SettingConfigItemWindow {
+  static Size kMinWindowSize = Platform.isLinux
+      ? const Size(400, 740)
+      : const Size(400, 700);
+  double x = 0;
+  double y = 0;
+  double width = 0;
+  double height = 0;
+
+  Map<String, dynamic> toJson() => {
+    'x': x.toInt(),
+    'y': y.toInt(),
+    'width': width.toInt(),
+    'height': height.toInt(),
+  };
+  void fromJson(Map<String, dynamic>? map) {
+    if (map == null) {
+      return;
+    }
+    x = (map["x"] ?? 0).toDouble();
+    y = (map["y"] ?? 0).toDouble();
+    width = (map["width"] ?? 0).toDouble();
+    height = (map["height"] ?? 0).toDouble();
+  }
+
+  static SettingConfigItemWindow fromJsonStatic(Map<String, dynamic>? map) {
+    SettingConfigItemWindow config = SettingConfigItemWindow();
+    config.fromJson(map);
+    return config;
+  }
+}
+
 class SettingConfig {
   static const String kDefaultBoardUrl = "https://board.zash.run.place/";
   static const int kDefaultBoardPort = 7067;
   String languageTag = "";
   SettingConfigItemUI ui = SettingConfigItemUI();
+  SettingConfigItemWindow window = SettingConfigItemWindow();
   bool alwayOn = false;
   String autoUpdateChannel = "stable"; //stable, beta
   bool autoDownloadUpdatePkg = true;
@@ -111,7 +144,8 @@ class SettingConfig {
 
   Map<String, dynamic> toJson() => {
     'language_tag': languageTag,
-    'ui': ui,
+    'ui': ui.toJson(),
+    'window': window.toJson(),
     'alway_on': alwayOn,
     'auto_update_channel': autoUpdateChannel,
     'auto_download_udpate_pkg': autoDownloadUpdatePkg,
@@ -134,6 +168,7 @@ class SettingConfig {
 
     languageTag = map["language_tag"] ?? "";
     ui = SettingConfigItemUI.fromJsonStatic(map["ui"]);
+    window = SettingConfigItemWindow.fromJsonStatic(map["window"]);
     alwayOn = map["alway_on"] ?? false;
     autoUpdateChannel = map["auto_update_channel"] ?? "";
     if (autoUpdateChannel.isEmpty) {
@@ -268,7 +303,7 @@ class SettingManager {
     }
   }
 
-  static void save() async {
+  static Future<void> save() async {
     await _fileSaver.saveAsJson(_config);
   }
 

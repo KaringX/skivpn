@@ -5,7 +5,7 @@ publish_to: none
 version: 1.0.2+302
 environment:
   sdk: ">=3.12.2 <4.0.0"
-  flutter: ">=3.44.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -14,32 +14,39 @@ dependencies:
     sdk: flutter
   intl: any
 
+  material_ui: 1.13.0
+  cupertino_ui: 1.1.8
   cupertino_icons: 2.0.0
+  build: 5.0.0
+  async: 2.13.1
+  convert: 3.1.2
+  collection: 1.19.1
   flutter_emoji: 2.5.1
-  device_info_plus: 11.3.0 #13.3.0
-  package_info_plus: 9.0.0 #10.2.1
+  device_info_plus: 13.3.0
+  package_info_plus: 10.2.2
   ffi: 2.2.0
+  nativeapi_flutter: 0.6.3
+  nativeapi: 0.6.3
   url_launcher: 6.3.3
   path_provider: 2.1.6
-  flutter_secure_storage: 10.3.1
+  flutter_secure_storage: 11.2.0
   json_annotation: 4.12.0
   re_editor: 0.10.0
   re_highlight: 0.0.3
-  permission_handler: 12.0.3
-  launch_at_startup: 0.2.2 #0.5.1 #0.2.2 - 0.3.1 StartupApproved cause reg exceptions
-  provider: 6.1.5+1
-  uuid: 4.6.0 #flutter_test 
-  slang: 4.19.2
+  permission_handler: 13.1.1
+  provider: 6.1.6
+  uuid: 4.7.0 #flutter_test 
+  slang: 4.19.4
   slang_flutter: 4.19.0
   watcher: 1.2.1
   punycode_converter: 0.2.1
   yaml: 3.1.4
-  scrollview_observer: 1.27.1
+  scrollview_observer: 1.27.3
   after_layout: 1.2.0
   flutter_install_referrer: 3.0.1
-  flutter_single_instance: 1.7.0
-  tray_manager: 0.8.3
-  hotkey_manager: 0.3.0
+  flutter_single_instance: 2.0.0
+
+  hotkey_manager: 0.4.1
   #accessibility_tools: 2.2.2
   logger: 2.8.0
   tuple: 2.0.2
@@ -49,14 +56,15 @@ dependencies:
   open_dir: 0.0.2+1
   path: 1.9.1 #flutter_test
   characters: 1.4.1 #flutter_test
-  win32_registry: 1.1.5 #3.0.3 #flutter_test
-  share_plus: 12.0.2 #13.3.1
+  win32_registry: 3.0.3 #flutter_test
+  share_plus: 13.3.1
   app_installer: 1.3.1
-  app_settings: 9.0.1
+  app_settings: 9.1.0
+  win32: 6.4.0
+  http: 1.7.0
   quick_actions: 1.1.1
   #overrides
   flutter_inappwebview: 6.2.0-beta.3
-  window_manager: 0.5.2
   android_package_manager: 0.7.1
   move_to_background: 1.0.2
   libclash_vpn_service: 1.0.0
@@ -73,7 +81,12 @@ dev_dependencies:
   json_serializable: 6.15.2 #dart run build_runner build
 
 dependency_overrides:
-  path_provider_foundation: 2.3.2
+  path_provider_foundation: 2.4.4
+  app_installer:
+    #path: ../app_installer
+    git: 
+      url: https://github.com/KaringX/app_installer.git
+      ref: 667f1a45a531f71c17a95090c73cd71f1a2c845d
   flutter_inappwebview:
     #path: ../../KaringX/flutter_inappwebview/flutter_inappwebview
     git: 
@@ -82,16 +95,16 @@ dependency_overrides:
       path: flutter_inappwebview
   flutter_inappwebview_linux:
     path: third_party/flutter_inappwebview_linux_stub
-  android_package_manager: #0.7.1
+  android_package_manager:
     #path: ../android_package_manager
     git:
       url: https://github.com/KaringX/android_package_manager.git
-      ref: 7b6be178b17c55e715a3575330d2330cbc812b1d
-  move_to_background: #1.0.2
+      ref: 7290054c962a7534cf59fab79fd5942d71a299ef
+  move_to_background:
     #path: ../move_to_background/
     git:
       url: https://github.com/KaringX/move_to_background.git
-      ref: 9720fa00946af134caf04b05702230d4329f857f
+      ref: d86729b113f315a73adb331a2a1544c84df36896
   libclash_vpn_service:
     path: ../libclash-vpn-service/
     #git:

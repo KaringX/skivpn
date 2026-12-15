@@ -4,10 +4,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
+import 'package:nativeapi/nativeapi.dart';
 import 'package:provider/provider.dart';
 import 'package:skivpn/app/modules/biz.dart';
 import 'package:skivpn/app/modules/setting_manager.dart';
@@ -24,7 +24,7 @@ import 'package:skivpn/screens/theme_data_dark.dart';
 import 'package:skivpn/screens/themes.dart';
 import 'package:skivpn/screens/widgets/routes.dart';
 import 'package:skivpn/tray.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:skivpn/windows_bounds.dart';
 
 class MyApp extends StatefulWidget {
   final List<String> args;
@@ -40,27 +40,34 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => MyAppState();
 }
 
-class MyAppState extends State<MyApp>
-    with WidgetsBindingObserver, WindowListener {
+class MyAppState extends State<MyApp> with WidgetsBindingObserver {
   bool _launchAtStartup = false;
   bool _windowVisibleForMac = false;
   Tray? _tray;
+  ListenerId _windowListenerId = 0;
+  StreamSubscription<AppLocale>? _localeSub;
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     if (PlatformUtils.isPC()) {
-      windowManager.addListener(this);
-      windowManager.setPreventClose(true);
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        _windowListenerId = window.addListener(onWindowEvent);
+      }
+
       _tray = Tray();
       _tray!.init(
         openExitOnly: widget.startFailedReason != null,
         onOpen: () async {
-          if (await windowManager.isMinimized()) {
-            await windowManager.restore();
-          } else {
-            await windowManager.show();
-            onWindowRestore();
+          final window = WindowManager.instance.getCurrent();
+          if (window != null) {
+            if (window.isMinimized) {
+              window.restore();
+            } else {
+              window.show();
+              onWindowRestore();
+            }
           }
         },
         onExit: () async {
@@ -69,7 +76,6 @@ class MyAppState extends State<MyApp>
       );
     }
     AppLifecycleStateNofity.init();
-    //LocaleSettings.getLocaleStream().listen((event) {});
     String launchStartupArg = widget.args.firstWhere(
       (element) => element == AppArgs.launchStartup,
       orElse: () => '',
@@ -82,10 +88,15 @@ class MyAppState extends State<MyApp>
 
   @override
   void dispose() {
+    _localeSub?.cancel();
+    _localeSub = null;
     AppLifecycleStateNofity.uninit();
     WidgetsBinding.instance.removeObserver(this);
     if (PlatformUtils.isPC()) {
-      windowManager.removeListener(this);
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.removeListener(_windowListenerId);
+      }
       _tray?.dispose();
       _tray = null;
     }
@@ -214,55 +225,73 @@ class MyAppState extends State<MyApp>
     );
   }
 
-  @override
-  void onWindowClose() async {
-    Log.d("onWindowClose");
-    await windowManager.hide();
-    _windowVisibleForMac = false;
-    AppLifecycleStateNofity.statePaused("close");
+  void onWindowEvent(WindowEvent event) {
+    if (event is WindowFocusedEvent) {
+      if (Platform.isMacOS) {
+        if (!_windowVisibleForMac) {
+          Log.d("onWindowFocus");
+          _windowVisibleForMac = true;
+          AppLifecycleStateNofity.stateResumed("restore");
+        }
+      }
+    } else if (event is WindowBlurredEvent) {
+    } else if (event is WindowMinimizedEvent) {
+      Log.d("onWindowMinimize");
+      _windowVisibleForMac = false;
+      AppLifecycleStateNofity.statePaused("minimize");
+      WindowBounds.saveWindowBounds();
+    } else if (event is WindowMaximizedEvent) {
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowRestoredEvent) {
+      onWindowRestore();
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowMovedEvent) {
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowResizedEvent) {
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowCloseRequestedEvent) {
+      event.request.cancel();
+      Log.d("onWindowClose");
+      _windowVisibleForMac = false;
+      AppLifecycleStateNofity.statePaused("close");
+      WindowBounds.saveWindowBounds();
+
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.hide();
+      }
+    } else if (event is WindowClosedEvent) {
+      Log.d("onWindowClosed");
+      _windowVisibleForMac = false;
+      AppLifecycleStateNofity.statePaused("close");
+      WindowBounds.saveWindowBounds();
+    }
   }
 
-  @override
-  void onWindowMinimize() async {
-    _windowVisibleForMac = false;
-    Log.d("onWindowMinimize");
-    AppLifecycleStateNofity.statePaused("minimize");
-  }
-
-  @override
   void onWindowRestore() {
     _windowVisibleForMac = true;
     Log.d("onWindowRestore");
     AppLifecycleStateNofity.stateResumed("restore");
   }
 
-  @override
-  void onWindowFocus() {
-    if (Platform.isMacOS) {
-      if (!_windowVisibleForMac) {
-        Log.d("onWindowFocus");
-        _windowVisibleForMac = true;
-        AppLifecycleStateNofity.stateResumed("restore");
-      }
-    }
-  }
-
   void firstShowWindow(bool forceShow) {
     if (!PlatformUtils.isPC()) {
       return;
     }
-    windowManager.waitUntilReadyToShow(null, () async {
-      final settings = SettingManager.getConfig();
-      if (Platform.isMacOS && settings.hideDockIcon) {
-        FlutterVpnService.hideDockIcon(true);
-      }
-      if (forceShow || !settings.ui.hideAfterLaunch) {
-        await windowManager.show();
-        onWindowRestore();
-      } else {
-        await windowManager.hide();
-      }
-    });
+    final setting = SettingManager.getConfig();
+    if (Platform.isMacOS && setting.hideDockIcon) {
+      FlutterVpnService.hideDockIcon(true);
+    }
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      return;
+    }
+    if (forceShow || !setting.ui.hideAfterLaunch) {
+      window.show();
+      onWindowRestore();
+    } else {
+      window.hide();
+    }
   }
 
   Future<void> _init() async {
@@ -306,7 +335,11 @@ class MyAppState extends State<MyApp>
     if (PlatformUtils.isPC()) {
       WindowMessageUtils.cancelAllMessageEventCallback();
 
-      await windowManager.hide();
+      await WindowBounds.saveWindowBounds();
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.hide();
+      }
     }
     if (widget.startFailedReason == null) {
       await Biz.uninit();

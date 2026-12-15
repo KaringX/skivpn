@@ -2,7 +2,7 @@ import 'package:board_service/sspanel_uim/sspanel_uim_client.dart'
     as sspanel_client;
 import 'package:board_service/v2board/v2board_client.dart' as v2board_client;
 import 'package:board_service/xboard/xboard_client.dart' as xboard_client;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skivpn/app/modules/board_provider_manager.dart';
 import 'package:skivpn/app/modules/board_session_persistent_manager.dart';
 import 'package:skivpn/app/utils/app_utils.dart';
