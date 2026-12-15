@@ -31,13 +31,10 @@ class Biz {
     _initFinish = true;
     Log.d("initFinish");
     initAllFinish();
-
-    AppLifecycleStateNofity.init();
   }
 
   static Future<void> uninit() async {
     await AutoUpdateManager.uninit();
-    AppLifecycleStateNofity.uninit();
 
     await VPNService.uninit();
 
