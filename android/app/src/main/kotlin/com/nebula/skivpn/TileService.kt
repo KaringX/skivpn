@@ -17,7 +17,7 @@ class TileService : TileService() {
     companion object {
         const val profile_file_name = "vpn_profile.txt"
         const val service_file_name = "service.json"
-        const val service_class_name = "io.nebula.vpn_service.ClashVpnServiceImpl"
+        const val service_class_name = "io.nebula.libclash_vpn_service.ClashVpnServiceImpl"
         const val ACTION_START = "vpn.service.START"
         const val ACTION_STOP = "vpn.service.STOP"
         const val ACTION_STOPED = "vpn.service.STOPED"
