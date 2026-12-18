@@ -8,6 +8,6 @@ Exec=skivpn %u
 TryExec=skivpn
 Terminal=false
 Categories=Network;
-StartupNotify=true
+StartupNotify=false
 Icon=com.nebula.skivpn
 MimeType=x-scheme-handler/skivpn;x-scheme-handler/skivpn;

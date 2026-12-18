@@ -10,7 +10,6 @@ icon: assets/images/app_icon_256.png
 
 dependencies:
   - libgtk-3-0
-  - libayatana-appindicator3-1
 #  - libcurl4t64 
 #  - libglib2.0-dev
 #  - libjpeg-turbo8
@@ -25,4 +24,4 @@ generic_name: SkiVPN
 categories:
   - Network
 
-startup_notify: true
+startup_notify: false
